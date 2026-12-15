@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ePortfolio of Nada Dafaalla, student EMJM Copernicus Master in Digital Earth (CDE). BSc in Surveying Engineering.">
+  <meta name="description" content="ePortfolio of Nada Dafaalla, student on the Erasmus Mundus Joint Master Copernicus Master in Digital Earth (CDE). BSc in Surveying Engineering.">
   <title>Nada Dafaalla | Earth Observation ePortfolio</title>
 
   <style>
@@ -140,6 +140,22 @@
     figure { margin: 18px 0; }
     figure svg { width: 100%; max-width: 760px; height: auto; display: block; }
     figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; max-width: 760px; }
+
+    .caption { list-style: none; margin: 0 0 14px; padding: 12px 16px; background: var(--bg); border-left: 4px solid var(--accent-strong); border-radius: 4px; color: var(--muted); font-size: 16px; }
+    .caption li { margin: 2px 0; } .caption strong { color: #fff; }
+
+    /* Before / after slider */
+    .compare { margin: 22px 0 0; max-width: 760px; }
+    .ba { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,.5); user-select: none; --pos: 50%; }
+    .ba img { display: block; width: 100%; height: auto; }
+    .ba .ba-before { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; box-shadow: 0 0 8px rgba(0,0,0,.6); }
+    .ba-knob { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--accent-strong); color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .ba:focus-within { outline: 3px solid #ffd54a; outline-offset: 3px; }
+    .ba-label { position: absolute; top: 12px; padding: 4px 10px; font-size: 14px; background: rgba(8,8,12,.75); color: #fff; border-radius: 6px; pointer-events: none; }
+    .ba-l { left: 12px; } .ba-r { right: 12px; }
+    .compare figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
     /* Skills */
     .software { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
@@ -301,6 +317,7 @@
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#education">Education</a>
+      <a href="#project">Project</a>
       <a href="#skills">Software</a>
     </nav>
   </header>
@@ -325,9 +342,8 @@
       <div class="grid-2">
         <div>
           <p>
-            I am Nada, a surveying engineer from Sudan and a student on the Copernicus Master in
-            Digital Earth (CDE), following the GeoData Science track. I am passionate about GeoAI:
-            using satellite data and artificial intellegence to build smart solutions to real-world problems.
+            I am student on the Copernicus Master in Digital Earth (CDE) - GeoData Science track. 
+            Passionate about Geospatial analysis & GeoAI
           </p>
           <p>
             This ePortfolio documents my learning journey on the programme.
@@ -338,8 +354,8 @@
           <h3>My focus</h3>
           <ul>
             <li>Earth observation</li>
-            <li>Geospatial analysis</li>
             <li>GeoAI</li>
+            <li>Geospatial analysis</li>
             <li>3D city models and digital twins</li>
           </ul>
         </div>
@@ -365,6 +381,40 @@
           <p>University of Khartoum, Department of Surveying Engineering.</p>
         </article>
       </div>
+    </section>
+
+    <!-- PROJECT -->
+    <section id="project" aria-labelledby="project-title">
+      <h2 id="project-title">Project</h2>
+      <p class="subtitle">Detecting floods with radar satellites</p>
+
+      <article class="box project">
+        <h3>SAR flood detection in Khartoum, 2020</h3>
+        <ul class="caption">
+          <li><strong>Title:</strong> Flood detection at the confluence of the two Niles, Khartoum</li>
+          <li><strong>Author:</strong> Nada Dafaalla</li>
+          <li><strong>Date:</strong> December 2026 (Sentinel-1 images of 18 January 2016 and 24 August 2020)</li>
+          <li><strong>Why it matters:</strong> Floods are a recurring hazard in Sudan. Radar satellites see through clouds, so they can map floods when optical images cannot.</li>
+        </ul>
+        <p>
+          I compared a dry-season Sentinel-1 image from 2016 with a flood-season image from
+          August 2020 in ESA SNAP. After terrain correction, I built flood layers from the VH and
+          VV polarisation bands, then displayed the result on a satellite basemap. The areas shown
+          in cyan are flooded land along both riverbanks.
+        </p>
+
+        <figure class="compare">
+          <div class="ba" id="ba">
+            <img class="ba-after" src="img/flood-map.jpg" alt="Satellite map of the Nile confluence in Khartoum with flooded areas shown in cyan along both riverbanks" width="1184" height="952">
+            <img class="ba-before" src="img/flood-before.jpg" alt="The same satellite map without the flood layer" width="1184" height="952">
+            <span class="ba-label ba-l">Before: no flood layer</span>
+            <span class="ba-label ba-r">After: flood detected</span>
+            <span class="ba-line" aria-hidden="true"><span class="ba-knob">&#8596;</span></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the map before and after flood detection">
+          </div>
+          <figcaption>Figure 1. Flood extent in cyan, August 2020. Drag the slider to compare the basemap with and without the detected flood. Source: Sentinel-1 data processed by the author.</figcaption>
+        </figure>
+      </article>
     </section>
 
     <!-- SOFTWARE -->
@@ -394,9 +444,19 @@
       <span class="logo-panel"><img src="img/co-funded-eu.png" alt="Co-funded by the European Union"></span>
     </div>
     <p>Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) "Copernicus Master in Digital Earth": <a href="https://www.master-cde.eu" target="_blank" rel="noopener">www.master-cde.eu</a></p>
-    <p class="refs">References: logos &copy; University of Salzburg, Université Bretagne Sud and the European Union, used for programme acknowledgement. Programme information: <a href="https://www.master-cde.eu" target="_blank" rel="noopener">master-cde.eu</a>.</p>
+    <p class="refs">References: logos &copy; University of Salzburg, Université Bretagne Sud and the European Union, used for programme acknowledgement. Flood images: contains modified Copernicus Sentinel-1 data (2016, 2020), processed in ESA SNAP. Programme information: <a href="https://www.master-cde.eu" target="_blank" rel="noopener">master-cde.eu</a>.</p>
     <p class="refs">&copy; 2026 Nada Dafaalla | Earth Observation ePortfolio</p>
   </footer>
 
+  <script>
+    (function () {
+      var ba = document.getElementById('ba');
+      if (!ba) return;
+      var range = ba.querySelector('.ba-range');
+      function set() { ba.style.setProperty('--pos', range.value + '%'); }
+      range.addEventListener('input', set);
+      set();
+    })();
+  </script>
 </body>
 </html>
