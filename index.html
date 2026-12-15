@@ -157,6 +157,20 @@
     .ba-l { left: 12px; } .ba-r { right: 12px; }
     .compare figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
+    /* Compact project block */
+    #project { padding: 60px 10%; }
+    #project .subtitle { margin-bottom: 18px; }
+    .box.project { max-width: 640px; padding: 18px; }
+    .box.project h3 { font-size: 19px; }
+    .box.project .caption { font-size: 14px; padding: 8px 12px; margin-bottom: 10px; }
+    .box.project p { font-size: 15px; line-height: 1.55; }
+    .box.project .compare { margin-top: 14px; max-width: 100%; }
+    .box.project .ba { aspect-ratio: 16 / 9; }
+    .box.project .ba img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .box.project .compare figcaption { font-size: 13px; margin-top: 8px; }
+    .box.project .ba-label { font-size: 12px; padding: 2px 8px; top: 8px; }
+    .box.project .ba-knob { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: 16px; }
+
     /* Skills */
     .software { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
     .software li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
@@ -393,16 +407,14 @@
       <article class="box project">
         <h3>SAR flood detection in Khartoum, 2020</h3>
         <ul class="caption">
-          <li><strong>Title:</strong> Flood detection at the confluence of the two Niles, Khartoum</li>
+          <li><strong>Title:</strong> Flood detection at the Nile confluence, Khartoum</li>
           <li><strong>Author:</strong> Nada Dafaalla</li>
-          <li><strong>Date:</strong> December 2026 (Sentinel-1 images of 18 January 2016 and 24 August 2020)</li>
-          <li><strong>Why it matters:</strong> Floods are a recurring hazard in Sudan. Radar satellites see through clouds, so they can map floods when optical images cannot.</li>
+          <li><strong>Date:</strong> December 2026 (Sentinel-1, 18 January 2016 and 24 August 2020)</li>
+          <li><strong>Why it matters:</strong> Radar sees through clouds, so it can map floods that optical images miss.</li>
         </ul>
         <p>
-          I compared a dry-season Sentinel-1 image from 2016 with a flood-season image from
-          August 2020 in ESA SNAP. After terrain correction, I built flood layers from the VH and
-          VV polarisation bands, then displayed the result on a satellite basemap. The areas shown
-          in cyan are flooded land along both riverbanks.
+          I compared a dry-season Sentinel-1 image (2016) with a flood-season image (August 2020)
+          in ESA SNAP and mapped the flooded land, shown in cyan, along both riverbanks.
         </p>
 
         <figure class="compare">
@@ -414,7 +426,7 @@
             <span class="ba-line" aria-hidden="true"><span class="ba-knob">&#8596;</span></span>
             <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the map before and after flood detection">
           </div>
-          <figcaption>Figure 1. Flood extent in cyan, August 2020. Drag the slider to compare the basemap with and without the detected flood. Source: Sentinel-1 data processed by the author.</figcaption>
+          <figcaption>Figure 1. Flood extent in cyan, August 2020. Drag to compare. Source: Sentinel-1 data processed by the author.</figcaption>
         </figure>
       </article>
     </section>
