@@ -333,7 +333,7 @@
         </article>
         <article class="ecard">
           <span class="meta">Graduated Aug 2025</span>
-          <h3>BSc in Surveying Engineering </h3>
+          <h3>BSc in Surveying Engineering (Honours), First class</h3>
           <p>University of Khartoum, Sudan.</p>
         </article>
       </div>
@@ -359,7 +359,7 @@
       <button class="close" type="button" data-close aria-label="Close">&times;</button>
       <div class="dbody">
         <h2 id="t-graduation">BSc Graduation Project</h2>
-        <p>Automatic extraction of buildings and dwellings to support cadastral mapping using MaskRCNN.</p>
+        <p>Automatic extraction of building blocks and dwellings to support detailed surveying (cadastral mapping).</p>
 
         <div class="gifs">
           <figure><img src="img/building-detection-1.gif" width="520" height="390" loading="lazy" alt="Animation of buildings being detected automatically on a satellite image"></figure>
@@ -400,6 +400,9 @@
               <span class="pc-go" aria-hidden="true">&rarr;</span>
               <span class="pc-body"><span class="pc-title">Supervised classification</span></span>
             </button>
+            <div class="pcard plain">
+              <span class="pc-body"><span class="pc-title">GeoAI-based spatio-temporal analysis of Surface heat and green infrastructure</span></span>
+            </div>
           </div>
 
           <div class="gallery" id="g-bsc" role="tabpanel" aria-labelledby="tab-bsc" hidden>
@@ -411,10 +414,10 @@
             <button class="pcard" type="button" data-detail="sfm">
               <img src="img/sfm-poster.jpg" loading="lazy" alt="">
               <span class="pc-go" aria-hidden="true">&rarr;</span>
-              <span class="pc-body"><span class="pc-title">3D Reconstruction Using Structure from Motion (SFM)</span></span>
+              <span class="pc-body"><span class="pc-title">3D Reconstruction Using Structure from Motion (SFM) from casual video</span></span>
             </button>
             <div class="pcard plain">
-              <span class="pc-body"><span class="pc-title">Automated Profile Extraction from DEM using arduino, GPS module, python, and arduino IDE</span></span>
+              <span class="pc-body"><span class="pc-title">Automated Profile Extraction from DEM using arduino GPS module, python, and arduino IDE</span></span>
             </div>
             <button class="pcard" type="button" data-detail="map">
               <img src="img/map-poster.jpg" loading="lazy" alt="">
@@ -439,7 +442,7 @@
         <div class="pdet" id="p-sc" hidden data-tab="main">
           <button class="back" type="button" data-back>&larr; MSc Projects</button>
           <h2>Supervised classification</h2>
-          <div class="mframe"><img src="img/supervised-classification.jpg" loading="lazy" alt="Supervised land cover classification map"></div>
+          <div class="mframe"><img src="img/supervised-classification.jpg" loading="lazy" alt="Supervised land cover classification map of a river, port and lake"></div>
           <ul class="mkey" aria-label="Map key"><li><i style="background:#000082"></i>Lake</li><li><i style="background:#846400"></i>Barren</li><li><i style="background:#810000"></i>Built-up</li><li><i style="background:#ffff01"></i>Rural</li><li><i style="background:#3c3c3c"></i>Shadow</li><li><i style="background:#bfdcc0"></i>Urban green</li><li><i style="background:#219d00"></i>Forest</li><li><i style="background:#008081"></i>Grassland</li><li><i style="background:#0080ff"></i>Water</li></ul>
         </div>
         <div class="pdet" id="p-map" hidden>
@@ -521,13 +524,17 @@
             </p>
             <p>This ePortfolio documents my learning journey on the programme.</p>
 
+            <div class="box fact">
+              <h3>Earth observation fact</h3>
+              <output id="fact" aria-live="polite">Did you know? Radar satellites can see the ground through clouds and at night.</output>
+            </div>
           </div>
 
           <div class="focus" aria-label="My focus areas">
-            <details><summary>Earth observation</summary><p> </p></details>
-            <details><summary>GeoAI</summary><p> </p></details>
-            <details><summary>Geospatial analysis</summary><p> </p></details>
-            <details><summary>3D city models</summary><p> </p></details>
+            <details><summary>Earth observation</summary><p>Turning satellite images into information about our changing planet.</p></details>
+            <details><summary>GeoAI</summary><p>Combining machine learning with geospatial data to find patterns at scale.</p></details>
+            <details><summary>Geospatial analysis</summary><p>Using location to answer questions about places, risks and change over time.</p></details>
+            <details><summary>3D modelling</summary><p>Virtual copies of real places that help us understand and plan them.</p></details>
           </div>
         </div>
       </div>
@@ -539,7 +546,7 @@
     <div class="panel">
       <button class="close" type="button" data-close aria-label="Close">&times;</button>
       <div class="dbody">
-        <span class="meta">Tools</span>
+        <span class="meta">Pick a category to highlight the tools</span>
         <h2 id="t-skills">Software and skills</h2>
         <div class="filter" role="group" aria-label="Filter software by category" style="margin-top:18px">
           <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -716,7 +723,7 @@
 
       /* ---------- Typing effect ---------- */
       var typed = document.getElementById('typed');
-      var words = ['Earth observation', 'GeoAI', 'image analysis', 'deep learning', '3D city models and digital twins'];
+      var words = ['Earth observation', 'GeoAI', 'image analysis', 'building extraction', '3D modelling'];
       if (reduce) { typed.textContent = words.join(', '); }
       else {
         var wi = 0, ci = 0, del = false;
@@ -745,15 +752,6 @@
       });
 
       /* ---------- Facts ---------- */
-      var facts = [
-        
-      ];
-      var fact = document.getElementById('fact'), last = 0;
-      document.getElementById('factBtn').addEventListener('click', function () {
-        var n; do { n = Math.floor(Math.random() * facts.length); } while (n === last);
-        last = n; fact.textContent = facts[n];
-      });
-
       /* ---------- Before / after slider ---------- */
       var cmp = document.getElementById('cmp');
       var range = document.getElementById('cmpRange');
